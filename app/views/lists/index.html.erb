@@ -1,7 +1,24 @@
-<h1>All the lists</h1>
-<ol>
-  <% @lists.each do |list| %>
-    <li><%= list.name %></li>
-    <%= list.photo.attached? ? cl_image_tag(list.photo.key) : image_tag('https://ducunl0s4svtl.cloudfront.net/wp-content/uploads/2017/10/flat-clapperboard-icon_1063-38.jpg') %>
-  <% end %>
-</ol>
+<div
+  class="banner"
+  style="background-image: linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)), url(https://raw.githubusercontent.com/lewagon/fullstack-images/master/uikit/background.png);"
+>
+  <div class="container">
+    <h1><strong>All the lists</strong>!</h1>
+    <p>
+      Add your favourite songs to your lists.
+    </p>
+  </div>
+</div>
+<div class="container">
+  <%= link_to "New List", new_list_path, class: "btn btn-warning mt-2" %>
+  <div class="cards">
+    <% @lists.each do |list| %>
+      <div
+        class="card-category mt-3"
+        style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url(<%= list.photo.attached? ? cl_image_path(list.photo.key) : image_path('https://ducunl0s4svtl.cloudfront.net/wp-content/uploads/2017/10/flat-clapperboard-icon_1063-38.jpg') %>)"
+      >
+        <%= list.name %>
+      </div>
+    <% end %>
+  </div>
+</div>
