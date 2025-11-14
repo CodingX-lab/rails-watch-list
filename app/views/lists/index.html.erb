@@ -2,5 +2,7 @@
 <ol>
   <% @lists.each do |list| %>
     <li><%= list.name %></li>
+    <%= list.photo.attached? ? cl_image_path(list.photo.key) : image_path('https://ducunl0s4svtl.cloudfront.net/wp-content/uploads/2017/10/flat-clapperboard-icon_1063-38.jpg') %>
+    <%= cl_image_tag list.photo.key, alt: list.name %>
   <% end %>
 </ol>
