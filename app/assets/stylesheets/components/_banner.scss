@@ -1,20 +1,27 @@
-.banner {
-  background-size: cover;
+.hero {
+  min-height: 40vh;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+    url(https://images.unsplash.com/photo-1485846234645-a62644f84728?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bW92aWV8ZW58MHx8MHx8fDA%3D);
   background-position: center;
-  padding: 150px 0;
-}
+  background-size: cover;
+  padding: 16px;
 
-.banner h1 {
-  margin: 0;
-  color: white;
-  text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
-  font-size: 32px;
-  font-weight: bold;
-}
+  // 作用： 将 .hero 变成一个 Flex 容器。
+  // Flexbox 的默认行为就是在交叉轴（垂直方向）上拉伸，所以当您只写 display: flex; 时，
+  // .hero-content 已经自动获得了 拉伸到 .hero 容器全部高度 的能力。
+  display: flex;
 
-.banner p {
-  font-size: 20px;
-  color: white;
-  opacity: .7;
-  text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+  .hero-content {
+    padding: 16px;
+    font-weight: 500;
+
+    // 作用在主轴（Main Axis）上，拉伸到100%宽度
+    // flex-grow: 1;
+    // 移除，因为它在垂直方向被 stretch 替代了！
+
+    // 自身设置为 Flex 容器，并分散内容
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around; // 此时分散生效
+  }
 }
